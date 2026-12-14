@@ -200,6 +200,54 @@ PLUGIN_TIDAL_MOODS
 	IT	Moods
 	NL	Stemmingen
 
+PLUGIN_TIDAL_NEW_ALBUMS
+	DE	Neue Alben
+	EN	New Albums
+	FR	Nouveaux albums
+	NL	Nieuwe albums
+
+PLUGIN_TIDAL_RECOMMENDED_ALBUMS
+	DE	Empfohlene Alben
+	EN	Recommended Albums
+	FR	Albums recommandés
+	NL	Aanbevolen albums
+
+PLUGIN_TIDAL_TOP_ALBUMS
+	DE	Top-Alben
+	EN	Top Albums
+	FR	Top albums
+	NL	Topalbums
+
+PLUGIN_TIDAL_LOCAL_ALBUMS
+	DE	Lokale Alben
+	EN	Local Albums
+	FR	Albums locaux
+	NL	Lokale albums
+
+PLUGIN_TIDAL_NEW_PLAYLISTS
+	DE	Neue Playlists
+	EN	New Playlists
+	FR	Nouvelles playlists
+	NL	Nieuwe playlists
+
+PLUGIN_TIDAL_RECOMMENDED_PLAYLISTS
+	DE	Empfohlene Playlists
+	EN	Recommended Playlists
+	FR	Playlists recommandées
+	NL	Aanbevolen playlists
+
+PLUGIN_TIDAL_LOCAL_PLAYLISTS
+	DE	Lokale Playlists
+	EN	Local Playlists
+	FR	Playlists locales
+	NL	Lokale playlists
+
+PLUGIN_TIDAL_EXCLUSIVE_PLAYLISTS
+	DE	Exklusive Playlists
+	EN	Exclusive Playlists
+	FR	Playlists exclusives
+	NL	Exclusieve playlists
+
 PLUGIN_TIDAL_FEATURES
 	DA	Udvalgte
 	EN	Featured

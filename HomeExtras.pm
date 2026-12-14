@@ -9,6 +9,19 @@ Plugins::TIDAL::HomeExtraHome->initPlugin();
 Plugins::TIDAL::HomeExtraMix->initPlugin();
 Plugins::TIDAL::HomeExtraMoods->initPlugin();
 
+# The lists of Featured, by category (TIDAL's path) and type: Material
+# lists each row in its home screen settings, to switch it on or off.
+Plugins::TIDAL::HomeExtraFeatured->register(@$_) foreach (
+	[ new         => albums    => 'PLUGIN_TIDAL_NEW_ALBUMS' ],
+	[ recommended => albums    => 'PLUGIN_TIDAL_RECOMMENDED_ALBUMS' ],
+	[ top         => albums    => 'PLUGIN_TIDAL_TOP_ALBUMS' ],
+	[ local       => albums    => 'PLUGIN_TIDAL_LOCAL_ALBUMS' ],
+	[ new         => playlists => 'PLUGIN_TIDAL_NEW_PLAYLISTS' ],
+	[ recommended => playlists => 'PLUGIN_TIDAL_RECOMMENDED_PLAYLISTS' ],
+	[ local       => playlists => 'PLUGIN_TIDAL_LOCAL_PLAYLISTS' ],
+	[ exclusive   => playlists => 'PLUGIN_TIDAL_EXCLUSIVE_PLAYLISTS' ],
+);
+
 1;
 
 package Plugins::TIDAL::HomeExtraBase;
@@ -143,6 +156,31 @@ sub initPlugin {
 	$class->SUPER::initPlugin(
 		title => 'PLUGIN_TIDAL_MOODS',
 		tag => 'moods'
+	);
+}
+
+1;
+
+
+package Plugins::TIDAL::HomeExtraFeatured;
+
+use base qw(Plugins::TIDAL::HomeExtraBase);
+
+# Every row is a menu of its own, so it gets a class of its own. Its tag
+# (e.g. recommended_albums) is the row's id in Material's settings, and
+# Plugin::handleFeed reads path and type back from it.
+sub register {
+	my ($class, $path, $type, $title) = @_;
+
+	my $tag = "${path}_${type}";
+	my $rowClass = "${class}::${tag}";
+
+	no strict 'refs';
+	@{"${rowClass}::ISA"} = ($class);
+
+	$rowClass->initPlugin(
+		title => $title,
+		tag => $tag,
 	);
 }
 
